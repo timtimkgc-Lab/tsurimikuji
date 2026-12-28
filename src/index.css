@@ -1,0 +1,260 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif-jp: "Shippori Mincho", "Yu Mincho", "Hiragino Mincho ProN", serif;
+  --font-sans-jp: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans-jp);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, .font-omikuji {
+    font-family: var(--font-serif-jp);
+  }
+}
+
+/* Deep shrine indigo-teal backdrop with subtle seigaiha wave motif */
+.bg-shrine-night {
+  background-color: #0d202c;
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(212, 165, 62, 0.14) 0%, rgba(13, 32, 44, 0) 58%),
+    radial-gradient(circle at 85% 90%, rgba(200, 55, 45, 0.11) 0%, rgba(13, 32, 44, 0) 52%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='40' viewBox='0 0 80 40'%3E%3Cg fill='none' stroke='%23d4a53e' stroke-opacity='0.06' stroke-width='1'%3E%3Ccircle cx='40' cy='40' r='36'/%3E%3Ccircle cx='40' cy='40' r='26'/%3E%3Ccircle cx='40' cy='40' r='16'/%3E%3Ccircle cx='0' cy='40' r='36'/%3E%3Ccircle cx='0' cy='40' r='26'/%3E%3Ccircle cx='0' cy='40' r='16'/%3E%3Ccircle cx='80' cy='40' r='36'/%3E%3Ccircle cx='80' cy='40' r='26'/%3E%3Ccircle cx='80' cy='40' r='16'/%3E%3Ccircle cx='20' cy='20' r='36'/%3E%3Ccircle cx='20' cy='20' r='26'/%3E%3Ccircle cx='20' cy='20' r='16'/%3E%3Ccircle cx='60' cy='20' r='36'/%3E%3Ccircle cx='60' cy='20' r='26'/%3E%3Ccircle cx='60' cy='20' r='16'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Tactile unbleached washi paper surface */
+.washi-paper {
+  background-color: #faf4e6;
+  background-image:
+    radial-gradient(rgba(166, 128, 66, 0.08) 1px, transparent 0),
+    radial-gradient(rgba(140, 96, 48, 0.05) 1px, transparent 0);
+  background-size: 24px 24px;
+  background-position: 0 0, 12px 12px;
+}
+
+/* Double-line traditional omikuji paper border */
+.omikuji-frame {
+  box-shadow:
+    inset 0 0 0 2px rgba(196, 151, 56, 0.55),
+    inset 0 0 0 6px #faf4e6,
+    inset 0 0 0 7px rgba(196, 151, 56, 0.35),
+    0 18px 42px rgba(4, 12, 18, 0.45);
+}
+
+/* Sticker holographic 3D tilt container */
+.sticker-stage {
+  perspective: 900px;
+}
+
+.sticker-tilt {
+  transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+/* Holographic prism & foil overlays by fortune rank */
+.holo-overlay {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  transition: opacity 200ms ease;
+}
+
+/* 超大吉: Rainbow Bikkuriman Prism Holo */
+.holo-rainbow {
+  background:
+    radial-gradient(
+      circle at var(--holo-x, 50%) var(--holo-y, 50%),
+      rgba(255, 255, 255, 0.55) 0%,
+      rgba(255, 232, 140, 0.25) 22%,
+      transparent 56%
+    ),
+    linear-gradient(
+      calc(115deg + var(--holo-angle, 0deg)),
+      rgba(255, 72, 108, 0.28) 0%,
+      rgba(255, 204, 51, 0.34) 20%,
+      rgba(82, 232, 165, 0.30) 40%,
+      rgba(74, 182, 255, 0.32) 62%,
+      rgba(204, 114, 255, 0.28) 82%,
+      rgba(255, 224, 102, 0.32) 100%
+    );
+  mix-blend-mode: color-dodge;
+  opacity: 0.72;
+}
+
+.holo-prism-grid {
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      rgba(255, 255, 255, 0.16) 0px,
+      rgba(255, 255, 255, 0.16) 1px,
+      transparent 1px,
+      transparent 11px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 232, 140, 0.14) 0px,
+      rgba(255, 232, 140, 0.14) 1px,
+      transparent 1px,
+      transparent 11px
+    );
+  background-position: var(--holo-bg-x, 0px) var(--holo-bg-y, 0px);
+  mix-blend-mode: overlay;
+  opacity: 0.65;
+}
+
+/* 大吉: Rich Gold Foil Gloss */
+.holo-gold {
+  background:
+    radial-gradient(
+      circle at var(--holo-x, 50%) var(--holo-y, 50%),
+      rgba(255, 248, 208, 0.52) 0%,
+      rgba(244, 198, 72, 0.22) 28%,
+      transparent 60%
+    ),
+    linear-gradient(
+      calc(125deg + var(--holo-angle, 0deg)),
+      transparent 18%,
+      rgba(255, 224, 114, 0.42) 45%,
+      rgba(255, 250, 220, 0.55) 50%,
+      rgba(229, 169, 44, 0.34) 56%,
+      transparent 82%
+    );
+  mix-blend-mode: soft-light;
+  opacity: 0.88;
+}
+
+/* 中吉・小吉・吉: Refined Silver Pearl Sheen */
+.holo-silver {
+  background:
+    radial-gradient(
+      circle at var(--holo-x, 50%) var(--holo-y, 50%),
+      rgba(255, 255, 255, 0.36) 0%,
+      rgba(205, 228, 240, 0.15) 30%,
+      transparent 58%
+    ),
+    linear-gradient(
+      calc(125deg + var(--holo-angle, 0deg)),
+      transparent 28%,
+      rgba(232, 244, 252, 0.32) 48%,
+      rgba(255, 255, 255, 0.42) 52%,
+      transparent 74%
+    );
+  mix-blend-mode: soft-light;
+  opacity: 0.72;
+}
+
+/* 伸びしろ大吉: Warm Amber Stamp Glow */
+.holo-warm {
+  background:
+    radial-gradient(
+      circle at var(--holo-x, 50%) var(--holo-y, 50%),
+      rgba(255, 236, 179, 0.46) 0%,
+      rgba(240, 148, 76, 0.18) 32%,
+      transparent 62%
+    ),
+    linear-gradient(
+      calc(120deg + var(--holo-angle, 0deg)),
+      transparent 22%,
+      rgba(255, 210, 130, 0.35) 48%,
+      rgba(255, 242, 204, 0.44) 52%,
+      transparent 78%
+    );
+  mix-blend-mode: soft-light;
+  opacity: 0.8;
+}
+
+/* Subtle metallic glint bar */
+.holo-glint {
+  background: linear-gradient(
+    calc(110deg + var(--holo-angle, 0deg)),
+    transparent 38%,
+    rgba(255, 255, 255, 0.38) 49%,
+    rgba(255, 255, 255, 0.08) 54%,
+    transparent 64%
+  );
+  mix-blend-mode: screen;
+  opacity: 0.55;
+}
+
+/* Reveal animations */
+@keyframes omikuji-shake {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  15% { transform: translateY(-10px) rotate(-9deg); }
+  30% { transform: translateY(4px) rotate(9deg); }
+  45% { transform: translateY(-12px) rotate(-7deg); }
+  60% { transform: translateY(3px) rotate(7deg); }
+  75% { transform: translateY(-7px) rotate(-4deg); }
+  90% { transform: translateY(0) rotate(2deg); }
+}
+
+@keyframes stick-emerge {
+  0% { transform: translateY(34px); opacity: 0; }
+  45% { transform: translateY(34px); opacity: 0; }
+  100% { transform: translateY(-12px); opacity: 1; }
+}
+
+@keyframes sticker-flip-in {
+  0% {
+    transform: perspective(900px) rotateY(180deg) scale(0.84);
+    opacity: 0.25;
+  }
+  55% {
+    transform: perspective(900px) rotateY(-10deg) scale(1.03);
+    opacity: 1;
+  }
+  100% {
+    transform: perspective(900px) rotateY(0deg) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes confetti-fall {
+  0% {
+    transform: translateY(-12vh) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(105vh) translateX(var(--drift, 24px)) rotate(var(--spin, 540deg));
+    opacity: 0;
+  }
+}
+
+.animate-omikuji-shake {
+  animation: omikuji-shake 0.85s cubic-bezier(0.36, 0.07, 0.19, 0.97) infinite;
+}
+
+.animate-stick-emerge {
+  animation: stick-emerge 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-sticker-flip {
+  animation: sticker-flip-in 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-confetti {
+  animation: confetti-fall var(--duration, 4.5s) linear var(--delay, 0s) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-omikuji-shake,
+  .animate-stick-emerge,
+  .animate-sticker-flip,
+  .animate-confetti {
+    animation: none !important;
+  }
+
+  .sticker-tilt {
+    transform: none !important;
+  }
+}
